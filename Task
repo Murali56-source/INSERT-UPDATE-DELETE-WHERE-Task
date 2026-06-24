@@ -1,0 +1,111 @@
++--------------------+
+| Database           |
++--------------------+
+| d18                |
+| e_s_t              |
+| information_schema |
+| mk                 |
+| mysql              |
+| performance_schema |
+| sakila             |
+| school_db          |
+| sys                |
+| world              |
++--------------------+
+10 rows in set (0.0016 sec)
+
+MySQL  localhost:33060+ ssl  SQL > use d18;
+Default schema set to `d18`.
+Fetching global names, object names from `d18` for auto-completion... Press ^C to stop.
+MySQL  localhost:33060+ ssl  d18  SQL > select *  from stu;
++----+---------+---------------+---------------------+--------+--------+
+| id | name    | mobile_number | email               | gender | course |
++----+---------+---------------+---------------------+--------+--------+
+|  1 | murali  |    9032987181 | murali242@gmail.com | m      | ds     |
+|  2 | krishna |    4535657789 | krishna23@gmail.com | m      | java   |
+|  3 | priya   |    3476217853 | priya45@gmail.com   | f      | it     |
+|  4 | ram     |    7632095478 | ram56@gmail.com     | m      | cs     |
+|  5 | anjali  |    2367439856 | anjali17@gmail.com  | f      | python |
++----+---------+---------------+---------------------+--------+--------+
+5 rows in set (0.0008 sec)
+
+MySQL  localhost:33060+ ssl  d18  SQL > desc stu;
++---------------+-------------------------------------+------+-----+---------+-------+
+| Field         | Type                                | Null | Key | Default | Extra |
++---------------+-------------------------------------+------+-----+---------+-------+
+| id            | int                                 | YES  |     | NULL    |       |
+| name          | varchar(20)                         | YES  |     | NULL    |       |
+| mobile_number | bigint                              | YES  |     | NULL    |       |
+| email         | varchar(20)                         | YES  |     | NULL    |       |
+| gender        | enum('m','f')                       | YES  |     | NULL    |       |
+| course        | set('python','cs','it','java','ds') | YES  |     | NULL    |       |
++---------------+-------------------------------------+------+-----+---------+-------+
+6 rows in set (0.0026 sec)
+
+ MySQL  localhost:33060+ ssl  d18  SQL > describe stu;
++---------------+-------------------------------------+------+-----+---------+-------+
+| Field         | Type                                | Null | Key | Default | Extra |
++---------------+-------------------------------------+------+-----+---------+-------+
+| id            | int                                 | YES  |     | NULL    |       |
+| name          | varchar(20)                         | YES  |     | NULL    |       |
+| mobile_number | bigint                              | YES  |     | NULL    |       |
+| email         | varchar(20)                         | YES  |     | NULL    |       |
+| gender        | enum('m','f')                       | YES  |     | NULL    |       |
+| course        | set('python','cs','it','java','ds') | YES  |     | NULL    |       |
++---------------+-------------------------------------+------+-----+---------+-------+
+6 rows in set (0.0029 sec)
+
+ MySQL  localhost:33060+ ssl  d18  SQL > select * from stu where id=1;
++----+--------+---------------+---------------------+--------+--------+
+| id | name   | mobile_number | email               | gender | course |
++----+--------+---------------+---------------------+--------+--------+
+|  1 | murali |    9032987181 | murali242@gmail.com | m      | ds     |
++----+--------+---------------+---------------------+--------+--------+
+1 row in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  d18  SQL > select * from stu where name='ram';
++----+------+---------------+-----------------+--------+--------+
+| id | name | mobile_number | email           | gender | course |
++----+------+---------------+-----------------+--------+--------+
+|  4 | ram  |    7632095478 | ram56@gmail.com | m      | cs     |
++----+------+---------------+-----------------+--------+--------+
+1 row in set (0.0007 sec)
+
+ MySQL  localhost:33060+ ssl  d18  SQL > select * from stu where email='murali242@gmail.com';
++----+--------+---------------+---------------------+--------+--------+
+| id | name   | mobile_number | email               | gender | course |
++----+--------+---------------+---------------------+--------+--------+
+|  1 | murali |    9032987181 | murali242@gmail.com | m      | ds     |
++----+--------+---------------+---------------------+--------+--------+
+1 row in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  d18  SQL > update stu set course = 'python' where id=1;
+Query OK, 1 row affected (0.0053 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:33060+ ssl  d18  SQL > select * from stu;
++----+---------+---------------+---------------------+--------+--------+
+| id | name    | mobile_number | email               | gender | course |
++----+---------+---------------+---------------------+--------+--------+
+|  1 | murali  |    9032987181 | murali242@gmail.com | m      | python |
+|  2 | krishna |    4535657789 | krishna23@gmail.com | m      | java   |
+|  3 | priya   |    3476217853 | priya45@gmail.com   | f      | it     |
+|  4 | ram     |    7632095478 | ram56@gmail.com     | m      | cs     |
+|  5 | anjali  |    2367439856 | anjali17@gmail.com  | f      | python |
++----+---------+---------------+---------------------+--------+--------+
+5 rows in set (0.0011 sec)
+ MySQL  localhost:33060+ ssl  d18  SQL > select * from stu;
++----+---------+---------------+---------------------+--------+--------+
+| id | name    | mobile_number | email               | gender | course |
++----+---------+---------------+---------------------+--------+--------+
+|  1 | murali  |    9032987181 | murali242@gmail.com | m      | python |
+|  2 | krishna |    4535657789 | krishna23@gmail.com | m      | java   |
+|  3 | priya   |    3476217853 | priya45@gmail.com   | f      | it     |
+|  5 | anjali  |    2367439856 | anjali17@gmail.com  | f      | python |
++----+---------+---------------+---------------------+--------+--------+
+4 rows in set (0.0011 sec)
+
+ MySQL  localhost:33060+ ssl  d18  SQL > set sql_safe_updates=0;
+Query OK, 0 rows affected (0.0010 sec)
+ MySQL  localhost:33060+ ssl  d18  SQL > update stu set course='ds' where id=1;
+Query OK, 1 row affected (0.0090 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
